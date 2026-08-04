@@ -29,7 +29,7 @@ runs:
     - continue-on-error: true
       shell: bash
       run: |
-        cat <<'EOF' > "${{ github.workspace }}/.smart-tests-artifact-metadata.json"
+        cat <<'EOF' > "${{ github.workspace }}/smart-tests-artifact-metadata.json"
         {
           "job": "${{ github.job }}",
           "run_id": "${{ github.run_id }}",
@@ -48,6 +48,6 @@ runs:
         name: test-artifacts-${{ github.job }}-${{ strategy.job-index && format('{0}-', strategy.job-index) }}${{ github.run_id }}-${{ github.run_attempt }}
         path: |
           ${{ inputs.files }}
-          ${{ github.workspace }}/.smart-tests-artifact-metadata.json
+          ${{ github.workspace }}/smart-tests-artifact-metadata.json
         retention-days: ${{ inputs.days }}
         if-no-files-found: warn
