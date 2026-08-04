@@ -37,7 +37,8 @@ runs:
           "head_sha": "${{ github.sha }}",
           "head_branch": "${{ github.head_ref || github.ref_name }}",
           "matrix": ${{ toJson(matrix) }},
-          "job_index": "${{ strategy.job-index }}"
+          "job_index": "${{ strategy.job-index }}",
+          "runner_name": "${{ runner.name }}"
         }
         EOF
 
