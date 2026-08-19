@@ -39,7 +39,7 @@ runs:
           "matrix": ${{ toJson(matrix) }},
           "job_index": "${{ strategy.job-index }}",
           "runner_name": "${{ runner.name }}",
-          "check_run_id": "${{ job.check_run_id }}"
+          "check_run_id": ${{ job.check_run_id }}
         }
         EOF
 
